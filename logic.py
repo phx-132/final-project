@@ -108,7 +108,7 @@ class Logic(QMainWindow, Ui_ATM):
         successful = self.current_account.withdraw(amount)
         if not successful:
             self.label_balance_error.setStyleSheet("color: red;")
-            self.label_balance_error.setText('Amount must be greater than zero and less than current balance.')
+            self.label_balance_error.setText('Amount must be greater than zero\nand less than current balance.')
         else:
             self.label_balance_error.setText(f'Successfully withdrew ${amount:.2f}')
             self.label_balance_error.setStyleSheet("color: green;")
@@ -153,9 +153,9 @@ class Logic(QMainWindow, Ui_ATM):
             self.deposit()
         else:
             self.label_balance_error.setStyleSheet("color: red;")
-            self.label_balance_error.setText('Select whether you would like to withdraw or deposit.')
+            self.label_balance_error.setText('Select whether you would like\nto withdraw or deposit.')
 
-    def update_balance(self):
+    def update_balance(self) -> None:
         """
         Method to update account database when a transaction occurs.
         Finds the current account and updates only the balance.
