@@ -75,6 +75,9 @@ class Logic(QMainWindow, Ui_ATM):
         first_name = self.entry_first_name.text().strip()
         last_name = self.entry_last_name.text().strip()
         pin = self.entry_pin.text().strip()
+        if first_name == '' or last_name == '' or pin == '':
+            self.label_message.setText('Please enter a name and pin.')
+            return
         with open('accounts.csv', 'r+') as accounts:
             for account in accounts:
                 account = account.split(',')
